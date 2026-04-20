@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sufletul Parângului</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;min-height:100vh;overflow-x:hidden;}
+.hero{min-height:100vh;background-size:cover;background-position:center;background-attachment:fixed;position:relative;}
+.ov{position:absolute;inset:0;}
+.ct{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:28px 18px 20px;max-width:480px;margin:0 auto;}
+.tog{position:absolute;top:14px;right:14px;display:flex;gap:8px;z-index:10;}
+.tbtn{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;border-radius:20px;font-family:'Source Sans 3',sans-serif;}
+.tbtn.on{background:rgba(255,255,255,0.35);border-color:#fff;}
+.flag{font-size:9px;letter-spacing:4px;color:rgba(200,230,255,0.8);margin-bottom:5px;text-transform:uppercase;}
+.ttl{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#fff;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.5);}
+.ttl span{font-style:italic;}
+.motto{font-size:13px;color:rgba(255,255,255,0.7);font-style:italic;margin-top:5px;font-family:'Playfair Display',serif;}
+.stats{display:flex;gap:8px;margin:18px 0 12px;}
+.sc{background:rgba(10,30,60,0.75);border:1px solid rgba(168,216,248,0.35);padding:10px 6px;border-radius:10px;flex:1;text-align:center;}
+.sv{font-size:20px;font-weight:700;color:#a8d8f8;font-family:'Playfair Display',serif;}
+.slb{font-size:9px;color:rgba(168,216,248,0.7);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.vara .flag{color:rgba(184,232,136,0.8);}
+.vara .sc{background:rgba(10,40,10,0.75);border-color:rgba(184,232,136,0.35);}
+.vara .sv{color:#b8e888;}
+.vara .slb{color:rgba(184,232,136,0.7);}
+.vara .mc{background:rgba(10,40,10,0.75);border-color:rgba(184,232,136,0.25);}
+.vara .mc:hover{background:rgba(20,60,20,0.85);border-color:rgba(184,232,136,0.6);}
+.vara .mt{color:#b8e888;}
+.sos{background:rgba(180,0,0,0.9);border:1px solid rgba(255,100,100,0.5);padding:14px;border-radius:10px;text-align:center;cursor:pointer;margin-bottom:10px;}
+.sos:hover{background:rgba(220,0,0,.95);}
+.sos-t{font-size:14px;font-weight:700;color:#fff;letter-spacing:3px;}
+.sos-s{font-size:11px;color:rgba(255,180,180,0.9);margin-top:2px;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.mc{background:rgba(10,30,60,0.75);border:1px solid rgba(168,216,248,0.25);padding:13px 11px;border-radius:10px;cursor:pointer;transition:all .2s;}
+.mc:hover{background:rgba(20,50,100,0.85);border-color:rgba(168,216,248,0.6);transform:translateY(-2px);}
+.mi{font-size:20px;margin-bottom:5px;}
+.mt{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a8d8f8;margin-bottom:2px;}
+.md{font-size:12px;color:rgba(255,255,255,0.65);}
+.panel{display:none;background:rgba(10,30,60,0.92);border:1px solid rgba(168,216,248,0.3);border-radius:14px;padding:18px;margin-top:10px;}
+.panel.show{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(168,216,248,0.2);}
+.ph h3{font-family:'Playfair Display',serif;font-size:17px;color:#fff;}
+.px{color:rgba(168,216,248,0.6);cursor:pointer;font-size:17px;}
+.sl{font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(168,216,248,0.7);margin-bottom:8px;text-transform:uppercase;display:block;}
+
+/* INSTALATII */
+.inst-upd{font-size:11px;color:rgba(168,216,248,0.5);margin-bottom:12px;font-style:italic;}
+.inst-group{margin-bottom:16px;}
+.inst-group-title{font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(168,216,248,0.6);text-transform:uppercase;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid rgba(168,216,248,0.1);}
+.inst-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(168,216,248,0.1);border-radius:8px;margin-bottom:6px;}
+.inst-status{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.inst-status.on{background:#4caf50;box-shadow:0 0 6px rgba(76,175,80,0.6);}
+.inst-status.off{background:#cc0000;box-shadow:0 0 6px rgba(204,0,0,0.6);}
+.inst-status.part{background:#ffaa00;box-shadow:0 0 6px rgba(255,170,0,0.6);}
+.inst-name{flex:1;font-size:13px;color:#fff;}
+.inst-detail{font-size:10px;color:rgba(168,216,248,0.5);}
+.inst-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;}
+.inst-badge.on{background:rgba(76,175,80,0.2);color:#90e090;}
+.inst-badge.off{background:rgba(204,0,0,0.2);color:#ff9090;}
+.inst-badge.part{background:rgba(255,170,0,0.2);color:#ffcc60;}
+.inst-admin-btn{background:rgba(255,170,0,0.15);border:1px solid rgba(255,170,0,0.4);color:#ffcc60;padding:8px 14px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif;letter-spacing:1px;width:100%;margin-top:10px;}
+
+/* ADMIN INST */
+.inst-admin-panel{display:none;margin-top:12px;background:rgba(5,15,35,0.9);border:1px solid rgba(255,170,0,0.3);border-radius:10px;padding:14px;}
+.inst-admin-panel.show{display:block;}
+.inst-admin-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(168,216,248,0.08);}
+.inst-admin-row:last-child{border-bottom:none;}
+.inst-admin-name{flex:1;font-size:12px;color:var(--w,#fff);}
+.inst-toggle{display:flex;gap:4px;}
+.itbtn{background:rgba(255,255,255,0.08);border:1px solid rgba(168,216,248,0.2);color:rgba(255,255,255,0.5);padding:4px 10px;font-size:10px;font-weight:700;border-radius:4px;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+.itbtn.sel-on{background:rgba(76,175,80,0.3);border-color:#4caf50;color:#90e090;}
+.itbtn.sel-part{background:rgba(255,170,0,0.3);border-color:#ffaa00;color:#ffcc60;}
+.itbtn.sel-off{background:rgba(204,0,0,0.3);border-color:#cc0000;color:#ff9090;}
+.save-inst-btn{background:rgba(255,170,0,0.8);color:#111;border:none;padding:10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif;width:100%;margin-top:10px;}
+
+/* TRASEE */
+.trc{background:rgba(255,255,255,0.06);border:1px solid rgba(168,216,248,0.15);border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.trph{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:34px;background:rgba(10,40,80,0.5);}
+.trb{padding:11px;}
+.trn{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;}
+.trd{font-size:12px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:7px;}
+.trm{display:flex;gap:5px;flex-wrap:wrap;}
+.tag{font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 7px;border-radius:4px;}
+.gu{background:rgba(40,160,40,0.3);color:#90e090;}
+.gm{background:rgba(255,170,0,0.3);color:#ffcc60;}
+.gd{background:rgba(220,50,50,0.3);color:#ff9090;}
+.gi{background:rgba(168,216,248,0.15);color:#a8d8f8;}
+.poi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.poic{background:rgba(255,255,255,0.05);border:1px solid rgba(168,216,248,0.15);border-radius:8px;padding:10px;text-align:center;}
+.mbox{margin-top:10px;background:rgba(5,20,45,0.8);border:1px solid rgba(168,216,248,0.3);border-radius:10px;padding:14px;}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.mhdr-t{font-size:10px;font-weight:700;color:#a8d8f8;letter-spacing:2px;text-transform:uppercase;}
+.mhdr-u{font-size:10px;color:rgba(168,216,248,0.5);}
+.mcur{display:flex;align-items:center;gap:14px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(168,216,248,0.15);}
+.mico{font-size:44px;}
+.mtemp{font-size:34px;font-weight:700;color:#fff;font-family:'Playfair Display',serif;}
+.mdesc{font-size:12px;color:rgba(168,216,248,0.8);}
+.mextra{font-size:11px;color:rgba(168,216,248,0.6);margin-top:2px;}
+.m24lbl{font-size:10px;font-weight:700;color:rgba(168,216,248,0.6);letter-spacing:1px;margin-bottom:6px;}
+.m24{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;}
+.mhc{flex-shrink:0;text-align:center;border:1px solid rgba(168,216,248,0.15);border-radius:8px;padding:7px 5px;min-width:50px;}
+.mhc-t{font-size:9px;color:rgba(168,216,248,0.6);}
+.mhc-i{font-size:18px;margin:3px 0;}
+.mhc-v{font-size:12px;font-weight:700;color:#fff;}
+.mhc-p{font-size:10px;color:#88bbff;}
+.mwarn{display:none;margin-top:10px;background:rgba(204,0,0,0.2);border:1px solid rgba(255,100,100,0.4);border-radius:6px;padding:8px;font-size:12px;color:#ff9090;}
+
+/* CABANA */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:12px;}
+.cdn{font-size:9px;color:rgba(168,216,248,0.6);text-align:center;padding:3px 0;}
+.cd{background:rgba(255,255,255,0.05);border:1px solid rgba(168,216,248,0.1);border-radius:3px;padding:5px 2px;text-align:center;font-size:11px;color:rgba(255,255,255,0.55);}
+.cd.r{background:rgba(204,0,0,0.4);border-color:rgba(255,100,100,0.4);color:#fff;}
+.cd.l{background:rgba(40,160,40,0.3);border-color:rgba(100,220,100,0.4);color:#fff;}
+.cd.m{background:rgba(26,106,191,0.5);border-color:rgba(168,216,248,0.5);color:#fff;font-weight:700;}
+.leg{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.li{font-size:11px;color:rgba(255,255,255,0.65);display:flex;align-items:center;gap:4px;}
+.ld{width:9px;height:9px;border-radius:2px;}
+.fond{background:rgba(255,255,255,0.05);border:1px solid rgba(168,216,248,0.2);border-radius:8px;padding:12px;margin-bottom:10px;}
+.fv{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:#a8d8f8;}
+.fl{font-size:10px;color:rgba(168,216,248,0.6);letter-spacing:1px;text-transform:uppercase;}
+.tz{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(168,216,248,0.1);font-size:12px;}
+.tz:last-child{border-bottom:none;}
+.tzn{color:rgba(255,255,255,0.8);}
+.tzs{color:#a8d8f8;font-weight:700;}
+.ubox{background:rgba(255,255,255,0.05);border:1px dashed rgba(168,216,248,0.3);border-radius:8px;padding:12px;text-align:center;cursor:pointer;margin-bottom:8px;}
+.ubox p{font-size:12px;color:rgba(168,216,248,0.7);margin-top:5px;}
+.finp{flex:1;background:rgba(255,255,255,0.08);border:1px solid rgba(168,216,248,0.3);color:#fff;padding:8px 10px;border-radius:6px;font-size:13px;outline:none;font-family:'Source Sans 3',sans-serif;}
+.finp:focus{border-color:#a8d8f8;}
+.fsave{background:rgba(26,106,191,0.7);color:#fff;border:1px solid rgba(168,216,248,0.4);padding:7px 11px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer;white-space:nowrap;font-family:'Source Sans 3',sans-serif;}
+.bsm{background:rgba(26,106,191,0.7);color:#fff;border:1px solid rgba(168,216,248,0.4);padding:8px 14px;font-size:11px;font-weight:700;border-radius:6px;cursor:pointer;font-family:'Source Sans 3',sans-serif;width:100%;margin-top:8px;}
+
+/* PIN */
+.pov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;align-items:center;justify-content:center;}
+.pov.show{display:flex;}
+.pbox{background:#0a1e3a;border:1px solid rgba(168,216,248,0.4);border-radius:14px;padding:26px 22px;width:290px;text-align:center;}
+.pbox h3{font-family:'Playfair Display',serif;font-size:19px;color:#fff;margin-bottom:5px;}
+.pbox p{font-size:13px;color:rgba(168,216,248,0.7);margin-bottom:16px;}
+.pi{width:100%;background:rgba(255,255,255,0.1);border:1px solid rgba(168,216,248,0.4);color:#fff;padding:11px;font-size:20px;letter-spacing:6px;text-align:center;border-radius:8px;outline:none;font-family:'Source Sans 3',sans-serif;margin-bottom:12px;}
+.pi:focus{border-color:#a8d8f8;}
+.perr{font-size:12px;color:#ff8888;margin-bottom:8px;display:none;}
+.bpin{background:#1a6abf;color:#fff;border:none;padding:10px 24px;font-size:13px;font-weight:700;border-radius:8px;cursor:pointer;font-family:'Source Sans 3',sans-serif;margin-right:6px;}
+.bcan{background:transparent;color:rgba(168,216,248,0.7);border:1px solid rgba(168,216,248,0.3);padding:10px 16px;font-size:13px;border-radius:8px;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+.notif{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-100px);background:#0a1e3a;color:#fff;padding:11px 18px;font-size:13px;font-weight:600;border:1px solid rgba(168,216,248,0.4);border-radius:8px;z-index:9999;transition:transform .3s;white-space:nowrap;}
+.notif.show{transform:translateX(-50%) translateY(0);}
+@media(max-width:400px){.ttl{font-size:28px;}.stats{gap:5px;}.sv{font-size:17px;}}
+</style>
+</head>
+<body>
+<div class="hero" id="hero">
+  <div class="ov" id="ov"></div>
+  <div class="tog">
+    <button class="tbtn on" id="bi" onclick="setS('iarna')">❄ Iarnă</button>
+    <button class="tbtn" id="bv" onclick="setS('vara')">☀ Vară</button>
+  </div>
+  <div class="ct" id="ct">
+    <div class="flag">— Sufletul Parângului —</div>
+    <div class="ttl">Parângul<br><span>te cheamă</span></div>
+    <div class="motto">"Unde munții au suflet"</div>
+    <div class="stats">
+      <div class="sc"><div class="sv" id="s1">-3°C</div><div class="slb">Vârf</div></div>
+      <div class="sc"><div class="sv" id="s2">85cm</div><div class="slb" id="sl2">Zăpadă</div></div>
+      <div class="sc"><div class="sv" id="s3">6/8</div><div class="slb" id="sl3">Pârtii</div></div>
+    </div>
+    <div class="sos" onclick="doSOS()">
+      <div class="sos-t">🆘 SOS SALVAMONT</div>
+      <div class="sos-s">Apasă în caz de urgență · GPS automat</div>
+    </div>
+    <div class="mgrid">
+      <div class="mc" onclick="window.open('https://www.freecam.ro/partii-de-schi/partia-de-schi-parang','_blank')">
+        <div class="mi">📹</div><div class="mt">Webcam Live</div><div class="md" id="wcd">Pârtii Parâng · Live</div>
+      </div>
+      <div class="mc" onclick="openPanel('instalatii')">
+        <div class="mi" id="mi2">🎿</div><div class="mt" id="mt2">Instalații Ski</div><div class="md" id="md2">Stare · Pârtii · Program</div>
+      </div>
+      <div class="mc" onclick="openPanel('trasee')">
+        <div class="mi">🗺</div><div class="mt" id="mt3">Trasee</div><div class="md" id="md3">Hartă · Dificultate</div>
+      </div>
+      <div class="mc" onclick="showN('Comunitate — galerie și forum!')">
+        <div class="mi">📸</div><div class="mt">Comunitate</div><div class="md">Galerie · Forum</div>
+      </div>
+      <div class="mc" onclick="showN('Servicii locale — disponibil în curând!')">
+        <div class="mi">🏠</div><div class="mt">Servicii Locale</div><div class="md">Cabane · Restaurante</div>
+      </div>
+      <div class="mc" onclick="doCabana()">
+        <div class="mi">🔑</div><div class="mt">Cabana Mea</div><div class="md">Calendar · Fond comun</div>
+      </div>
+    </div>
+
+    <!-- PANEL INSTALATII -->
+    <div class="panel" id="instalatii">
+      <div class="ph">
+        <h3>🎿 Instalații & Pârtii Parâng</h3>
+        <span class="px" onclick="closePanel('instalatii')">✕</span>
+      </div>
+      <div class="inst-upd" id="inst-upd">Se încarcă statusul...</div>
+
+      <!-- TELESCAUNE -->
+      <div class="inst-group">
+        <div class="inst-group-title">🚡 Telescaune</div>
+        <div class="inst-row" id="row-ts1">
+          <div class="inst-status on" id="st-ts1"></div>
+          <div>
+            <div class="inst-name">Telescaun Vechi (TS1)</div>
+            <div class="inst-detail">200 pers/h · funcționează în paralel cu TS3</div>
+          </div>
+          <span class="inst-badge on" id="badge-ts1">Funcțional</span>
+        </div>
+        <div class="inst-row" id="row-ts3">
+          <div class="inst-status on" id="st-ts3"></div>
+          <div>
+            <div class="inst-name">Telescaun TS3</div>
+            <div class="inst-detail">2200m · 4 locuri · 1200 pers/h · 7 min · 09:00–16:30</div>
+          </div>
+          <span class="inst-badge on" id="badge-ts3">Funcțional</span>
+        </div>
+        <div class="inst-row" id="row-bl">
+          <div class="inst-status on" id="st-bl"></div>
+          <div>
+            <div class="inst-name">Baby Lift</div>
+            <div class="inst-detail">Bandă copii și începători · 10:00–16:30</div>
+          </div>
+          <span class="inst-badge on" id="badge-bl">Funcțional</span>
+        </div>
+      </div>
+
+      <!-- PARTII -->
+      <div class="inst-group">
+        <div class="inst-group-title">⛷ Pârtii de Schi</div>
+        <div class="inst-row">
+          <div class="inst-status on" id="st-pa"></div>
+          <div>
+            <div class="inst-name">Pârtia A</div>
+            <div class="inst-detail">Baby ski + Teleschi · Ușoară</div>
+          </div>
+          <span class="inst-badge on" id="badge-pa">Deschisă</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status on" id="st-pb"></div>
+          <div>
+            <div class="inst-name">Pârtia B</div>
+            <div class="inst-detail">Medie</div>
+          </div>
+          <span class="inst-badge on" id="badge-pb">Deschisă</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status on" id="st-pe"></div>
+          <div>
+            <div class="inst-name">Pârtia Europarang</div>
+            <div class="inst-detail">Medie-dificilă</div>
+          </div>
+          <span class="inst-badge on" id="badge-pe">Deschisă</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status on" id="st-pt"></div>
+          <div>
+            <div class="inst-name">Pârtia Sub Telescaun</div>
+            <div class="inst-detail">Pilon 17 · Medie</div>
+          </div>
+          <span class="inst-badge on" id="badge-pt">Deschisă</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status on" id="st-pc"></div>
+          <div>
+            <div class="inst-name">Pârtia C</div>
+            <div class="inst-detail">Dificilă</div>
+          </div>
+          <span class="inst-badge on" id="badge-pc">Deschisă</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status part" id="st-pp"></div>
+          <div>
+            <div class="inst-name">Pârtia Culoarul Porcului</div>
+            <div class="inst-detail">Dificilă · Freeride</div>
+          </div>
+          <span class="inst-badge part" id="badge-pp">Parțial</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status on" id="st-ps"></div>
+          <div>
+            <div class="inst-name">Pârtia Saivane</div>
+            <div class="inst-detail">Ușoară-medie</div>
+          </div>
+          <span class="inst-badge on" id="badge-ps">Deschisă</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status off" id="st-psl"></div>
+          <div>
+            <div class="inst-name">Pârtia Slima</div>
+            <div class="inst-detail">Medie · Acces pe jos spre Vf. Parângul Mic</div>
+          </div>
+          <span class="inst-badge off" id="badge-psl">Închisă</span>
+        </div>
+        <div class="inst-row">
+          <div class="inst-status off" id="st-pv"></div>
+          <div>
+            <div class="inst-name">Pârtia V</div>
+            <div class="inst-detail">Dificilă · Acces doar pe jos</div>
+          </div>
+          <span class="inst-badge off" id="badge-pv">Închisă</span>
+        </div>
+      </div>
+
+      <!-- PROGRAM -->
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(168,216,248,0.1);border-radius:8px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:10px;font-weight:700;color:rgba(168,216,248,0.7);letter-spacing:2px;margin-bottom:8px;">🕐 PROGRAM FUNCȚIONARE</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.7);line-height:1.9;">
+          Telescaun TS1: <span style="color:#a8d8f8;font-weight:700;">09:00 – 16:30</span><br>
+          Telescaun TS3: <span style="color:#a8d8f8;font-weight:700;">09:00 – 16:30</span><br>
+          Pârtii: <span style="color:#a8d8f8;font-weight:700;">10:00 – 16:30</span><br>
+          Joi: revizie tehnică <span style="color:#ffaa00;font-weight:700;">10:00 – 15:00</span><br>
+          <span style="color:rgba(255,100,100,0.8);font-size:11px;">⚠ Nu funcționează la vânt peste 60 km/h sau -20°C</span>
+        </div>
+      </div>
+
+      <!-- BUTON ADMIN -->
+      <button class="inst-admin-btn" onclick="doInstAdmin()">🔧 Actualizează Status (Admin)</button>
+
+      <!-- ADMIN PANEL INSTALATII -->
+      <div class="inst-admin-panel" id="inst-admin-panel">
+        <div style="font-size:11px;font-weight:700;color:#ffcc60;letter-spacing:1px;margin-bottom:10px;">ACTUALIZARE STATUS — <span id="admin-date"></span></div>
+        <div id="admin-rows"></div>
+        <button class="save-inst-btn" onclick="saveInstStatus()">✅ Salvează & Publică</button>
+      </div>
+    </div>
+
+    <!-- PANEL TRASEE -->
+    <div class="panel" id="trasee">
+      <div class="ph"><h3>🗺 Trasee Munții Parâng</h3><span class="px" onclick="closePanel('trasee')">✕</span></div>
+      <span class="sl">🟢 Trasee Ușoare</span>
+      <div class="trc"><img src="tr1.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Telescaun → Lacul Mija</div><div class="trd">Plecare de la debarcarea telescaunului (1685m). Drum frumos prin zona alpină cu vedere spre creastă.</div><div class="trm"><span class="tag gu">Ușor</span><span class="tag gi">⏱ 2h–2h30</span><span class="tag gi">📍 Bandă roșie + Punct galben</span></div></div></div>
+      <div class="trc"><img src="tr2.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Șaua Gruiul → Lacul Roșiile → Refugiul Agățat</div><div class="trd">Traseu scurt și spectaculos. Lacul Roșiile — cel mai fotografiat loc din Parâng.</div><div class="trm"><span class="tag gu">Ușor</span><span class="tag gi">⏱ 1h–1h30</span><span class="tag gi">📍 Punct roșu</span></div></div></div>
+      <span class="sl" style="margin-top:6px">🟡 Trasee Medii</span>
+      <div class="trc"><img src="tr3.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Telescaun → Vf. Parângul Mic → Creastă</div><div class="trd">Privelișți spectaculoase spre Valea Jiului și masivul Retezat.</div><div class="trm"><span class="tag gm">Mediu</span><span class="tag gi">⏱ 1h15</span><span class="tag gi">📍 Bandă roșie</span></div></div></div>
+      <div class="trc"><img src="tr4.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Telescaun → Lacul Câlcescu</div><div class="trd">Cel mai frumos lac din Parâng! Monument al naturii, 1925m, 3,2 ha. Rezervație naturală din 1932.</div><div class="trm"><span class="tag gm">Mediu</span><span class="tag gi">⏱ 3h–4h</span><span class="tag gi">📍 Bandă roșie + Cruce roșie</span></div></div></div>
+      <div class="trc"><img src="tr5.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Cabana Groapa Seacă → Refugiul Agățat → Vf. Parâng</div><div class="trd">Traseu lung prin Valea Jieț, pe lângă lacurile Roșiile și Mândra.</div><div class="trm"><span class="tag gm">Mediu</span><span class="tag gi">⏱ 6h</span><span class="tag gi">📏 11km</span><span class="tag gi">📍 Punct roșu</span></div></div></div>
+      <span class="sl" style="margin-top:6px">🔴 Trasee Dificile</span>
+      <div class="trc"><img src="tr6.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Telescaun → Vârful Cârja (2407m)</div><div class="trd">Al doilea cel mai înalt vârf. Vedere panoramică spre toate masivele.</div><div class="trm"><span class="tag gd">Dificil</span><span class="tag gi">⏱ 2h30</span><span class="tag gi">📍 Bandă roșie</span><span class="tag gd">⚠ Periculos iarna</span></div></div></div>
+      <div class="trc"><img src="tr7.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Telescaun → Vârful Parângul Mare (2518m)</div><div class="trd">Vârful cel mai înalt! Singurul de peste 2500m. De sus — Retezat, Făgăraș, Bucegi.</div><div class="trm"><span class="tag gd">Dificil</span><span class="tag gi">⏱ 4h–5h</span><span class="tag gi">📍 Bandă roșie</span><span class="tag gd">⚠ Echipament obligatoriu</span></div></div></div>
+      <div class="trc"><img src="tr8.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Transalpina → Vârful Parângul Mare</div><div class="trd">Unul dintre cele mai bine marcate trasee din România. Pornire de pe Transalpina (2200m).</div><div class="trm"><span class="tag gd">Dificil</span><span class="tag gi">⏱ 7h–9h</span><span class="tag gi">📏 27km</span><span class="tag gi">📍 Bandă roșie</span></div></div></div>
+      <div class="trc"><img src="tr9.jpg" style="width:100%;height:130px;object-fit:cover;display:block" onerror="this.style.display='none'"><div class="trb"><div class="trn">Petroșani → Vf. Parângul Mare → Pasul Urdele</div><div class="trd">Traseul complet al crestei. Numai pentru montaniarzi cu experiență deplină.</div><div class="trm"><span class="tag gd">Dificil</span><span class="tag gi">⏱ 19h (2 zile)</span><span class="tag gi">📏 35.9km</span><span class="tag gd">⚠ Numai vara</span></div></div></div>
+      <span class="sl" style="margin-top:6px">✦ Puncte de Interes</span>
+      <div class="poi">
+        <div class="poic"><div style="font-size:18px;margin-bottom:3px">🏔</div><div style="font-size:11px;font-weight:700;color:#a8d8f8">Vf. Parângul Mare</div><div style="font-size:10px;color:rgba(255,255,255,0.5)">2518m</div></div>
+        <div class="poic"><div style="font-size:18px;margin-bottom:3px">💧</div><div style="font-size:11px;font-weight:700;color:#a8d8f8">Lacul Câlcescu</div><div style="font-size:10px;color:rgba(255,255,255,0.5)">Monument naturii</div></div>
+        <div class="poic"><div style="font-size:18px;margin-bottom:3px">🏠</div><div style="font-size:11px;font-weight:700;color:#a8d8f8">Refugiul Agățat</div><div style="font-size:10px;color:rgba(255,255,255,0.5)">Adăpost montan</div></div>
+        <div class="poic"><div style="font-size:18px;margin-bottom:3px">🛣</div><div style="font-size:11px;font-weight:700;color:#a8d8f8">Transalpina</div><div style="font-size:10px;color:rgba(255,255,255,0.5)">Cea mai înaltă șosea</div></div>
+      </div>
+      <div class="mbox" id="mbox">
+        <div class="mhdr"><div class="mhdr-t">🌤 Meteo Live — Parâng ~2300m</div><div class="mhdr-u" id="mupd">Se încarcă...</div></div>
+        <div class="mcur"><div class="mico" id="mico">⏳</div><div><div class="mtemp" id="mtemp">--°C</div><div class="mdesc" id="mdesc">Se încarcă...</div><div class="mextra" id="mextra"></div></div></div>
+        <div class="m24lbl">PROGNOZĂ 24 ORE</div>
+        <div class="m24" id="m24"></div>
+        <div class="mwarn" id="mwarn"></div>
+      </div>
+    </div>
+
+    <!-- PANEL CABANA -->
+    <div class="panel" id="cabana">
+      <div class="ph"><h3>🏡 Cabana Parâng</h3><span class="px" onclick="closePanel('cabana')">✕</span></div>
+      <span class="sl">Calendar Rezervări — Decembrie 2024</span>
+      <div class="cal">
+        <div class="cdn">L</div><div class="cdn">M</div><div class="cdn">M</div><div class="cdn">J</div><div class="cdn">V</div><div class="cdn">S</div><div class="cdn">D</div>
+        <div class="cd" style="opacity:0"></div><div class="cd" style="opacity:0"></div><div class="cd" style="opacity:0"></div><div class="cd" style="opacity:0"></div><div class="cd" style="opacity:0"></div><div class="cd">1</div><div class="cd">2</div>
+        <div class="cd r">3</div><div class="cd r">4</div><div class="cd r">5</div><div class="cd r">6</div><div class="cd r">7</div><div class="cd r">8</div><div class="cd r">9</div>
+        <div class="cd m">10</div><div class="cd m">11</div><div class="cd m">12</div><div class="cd m">13</div><div class="cd m">14</div><div class="cd m">15</div><div class="cd m">16</div>
+        <div class="cd l">17</div><div class="cd l">18</div><div class="cd l">19</div><div class="cd l">20</div><div class="cd l">21</div><div class="cd l">22</div><div class="cd l">23</div>
+        <div class="cd r">24</div><div class="cd r">25</div><div class="cd r">26</div><div class="cd r">27</div><div class="cd r">28</div><div class="cd l">29</div><div class="cd l">30</div>
+        <div class="cd">31</div>
+      </div>
+      <div class="leg">
+        <div class="li"><div class="ld" style="background:rgba(26,106,191,0.5)"></div>Săptămâna mea</div>
+        <div class="li"><div class="ld" style="background:rgba(204,0,0,0.4)"></div>Rezervat</div>
+        <div class="li"><div class="ld" style="background:rgba(40,160,40,0.3)"></div>Liber</div>
+      </div>
+      <span class="sl">Fond Comun Cabană</span>
+      <div class="fond"><div class="fl">Sold curent</div><div class="fv">2.840 €</div><div style="font-size:11px;color:rgba(168,216,248,0.5);margin-top:3px">8 familii × contribuție lunară</div></div>
+      <span class="sl">Ultimele Tranzacții</span>
+      <div class="tz"><span class="tzn">Familia Ionescu — Weekend muncă</span><span class="tzs">+1.500€</span></div>
+      <div class="tz"><span class="tzn">Materiale construcție</span><span class="tzs" style="color:#ff8888">-1.240€ ✓bon</span></div>
+      <div class="tz"><span class="tzn">Familia Popescu — Cotizație</span><span class="tzs">+35€</span></div>
+      <div class="tz"><span class="tzn">Lemne de foc — iarnă</span><span class="tzs" style="color:#ff8888">-450€ ✓bon</span></div>
+      <div style="margin-top:14px">
+        <span class="sl">Adaugă Bon Fiscal / Fotografii</span>
+        <div class="ubox" onclick="document.getElementById('fi').click()">
+          <div style="font-size:22px">📎</div><p>Atinge pentru a încărca bon sau fotografii</p>
+          <input type="file" id="fi" accept="image/*" multiple style="display:none" onchange="doUpload(this)">
+        </div>
+        <div id="uf" style="font-size:12px;color:rgba(168,216,248,0.7)"></div>
+      </div>
+      <span class="sl" style="margin-top:14px">👥 Proprietar & Familii</span>
+      <div id="flist"></div>
+      <div style="font-size:11px;color:rgba(168,216,248,0.4);margin-top:8px;font-style:italic">🔒 Pentru corectare este necesar PIN-ul de administrare.</div>
+      <button class="bsm" onclick="showN('Chat familii — disponibil în curând!')">💬 Chat Familii</button>
+    </div>
+  </div>
+</div>
+
+<!-- PIN MODAL -->
+<div class="pov" id="pov">
+  <div class="pbox">
+    <h3 id="pov-title">🔑 Zona Privată</h3>
+    <p id="pov-desc">Introdu PIN-ul pentru acces</p>
+    <input type="password" class="pi" id="pi" maxlength="4" placeholder="• • • •">
+    <div class="perr" id="pe">PIN incorect!</div>
+    <div><button class="bpin" onclick="doPin()">Intră</button><button class="bcan" onclick="closePov()">Anulează</button></div>
+  </div>
+</div>
+<div class="notif" id="nf"></div>
+
+<script>
+var PIN='1234', PIN2='1975', PIN_INST='2025';
+var BI='data:image/png;base64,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';
+var BV='data:image/png;base64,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';
+var numes=[];
+var pinTarget='';
+try{numes=JSON.parse(localStorage.getItem('sp_n')||'[]');}catch(e){}
+while(numes.length<9)numes.push('');
+
+// Statuse instalatii
+var INSTALATII=[
+  {id:'ts1',name:'Telescaun Vechi (TS1)',type:'telescaun'},
+  {id:'ts3',name:'Telescaun TS3',type:'telescaun'},
+  {id:'bl',name:'Baby Lift',type:'telescaun'},
+  {id:'pa',name:'Pârtia A',type:'partie'},
+  {id:'pb',name:'Pârtia B',type:'partie'},
+  {id:'pe',name:'Pârtia Europarang',type:'partie'},
+  {id:'pt',name:'Pârtia Sub Telescaun',type:'partie'},
+  {id:'pc',name:'Pârtia C',type:'partie'},
+  {id:'pp',name:'Pârtia Culoarul Porcului',type:'partie'},
+  {id:'ps',name:'Pârtia Saivane',type:'partie'},
+  {id:'psl',name:'Pârtia Slima',type:'partie'},
+  {id:'pv',name:'Pârtia V',type:'partie'}
+];
+var statusInst={ts1:'on',ts3:'on',bl:'on',pa:'on',pb:'on',pe:'on',pt:'on',pc:'on',pp:'part',ps:'on',psl:'off',pv:'off'};
+try{var s=localStorage.getItem('sp_inst');if(s){statusInst=JSON.parse(s);}}catch(e){}
+var lastUpdInst=localStorage.getItem('sp_inst_date')||'Neactualizat';
+
+var hero=document.getElementById('hero');
+var ov=document.getElementById('ov');
+hero.style.backgroundImage="url('"+BI+"')";
+ov.style.background='rgba(5,20,45,0.65)';
+
+function setS(s){
+  var ct=document.getElementById('ct');
+  if(s==='vara'){
+    hero.style.backgroundImage="url('"+BV+"')";
+    ov.style.background='rgba(10,35,10,0.62)';
+    ct.classList.add('vara');
+    document.getElementById('bi').classList.remove('on');
+    document.getElementById('bv').classList.add('on');
+    document.getElementById('s1').textContent='18°C';
+    document.getElementById('s2').textContent='12';
+    document.getElementById('sl2').textContent='Trasee';
+    document.getElementById('s3').textContent='Bun';
+    document.getElementById('sl3').textContent='Drum';
+    document.getElementById('mi2').textContent='🥾';
+    document.getElementById('mt2').textContent='Stare Trasee';
+    document.getElementById('md2').textContent='Dificultate · GPS';
+    document.getElementById('mt3').textContent='Trasee Vară';
+    document.getElementById('md3').textContent='Dificultate · Timp';
+    document.getElementById('wcd').textContent='Webcam Parâng · Live';
+  } else {
+    hero.style.backgroundImage="url('"+BI+"')";
+    ov.style.background='rgba(5,20,45,0.65)';
+    ct.classList.remove('vara');
+    document.getElementById('bv').classList.remove('on');
+    document.getElementById('bi').classList.add('on');
+    document.getElementById('s1').textContent='-3°C';
+    document.getElementById('s2').textContent='85cm';
+    document.getElementById('sl2').textContent='Zăpadă';
+    document.getElementById('s3').textContent='6/8';
+    document.getElementById('sl3').textContent='Pârtii';
+    document.getElementById('mi2').textContent='🎿';
+    document.getElementById('mt2').textContent='Instalații Ski';
+    document.getElementById('md2').textContent='Stare · Pârtii · Program';
+    document.getElementById('mt3').textContent='Trasee Iarnă';
+    document.getElementById('md3').textContent='Hartă · Dificultate';
+    document.getElementById('wcd').textContent='Pârtii Parâng · Live';
+  }
+}
+
+function openPanel(id){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('show');});
+  var p=document.getElementById(id);
+  p.classList.add('show');
+  setTimeout(function(){p.scrollIntoView({behavior:'smooth'});},100);
+  if(id==='instalatii') renderInstStatus();
+  if(id==='trasee') setTimeout(loadMeteo,400);
+}
+function closePanel(id){document.getElementById(id).classList.remove('show');}
+
+function renderInstStatus(){
+  var lblOn='Funcțional',lblOff='Închis',lblPart='Parțial';
+  INSTALATII.forEach(function(inst){
+    var s=statusInst[inst.id]||'on';
+    var st=document.getElementById('st-'+inst.id);
+    var badge=document.getElementById('badge-'+inst.id);
+    if(!st||!badge)return;
+    st.className='inst-status '+s;
+    var isPart=inst.type==='partie';
+    if(s==='on'){badge.className='inst-badge on';badge.textContent=isPart?'Deschisă':'Funcțional';}
+    else if(s==='off'){badge.className='inst-badge off';badge.textContent=isPart?'Închisă':'Închis';}
+    else{badge.className='inst-badge part';badge.textContent='Parțial';}
+  });
+  var upd=document.getElementById('inst-upd');
+  upd.textContent='Actualizat: '+lastUpdInst;
+  // update counter
+  var open=INSTALATII.filter(function(i){return i.type==='partie'&&statusInst[i.id]==='on';}).length;
+  document.getElementById('s3').textContent=open+'/9';
+}
+
+function doInstAdmin(){
+  pinTarget='inst';
+  document.getElementById('pov-title').textContent='🔧 Admin Instalații';
+  document.getElementById('pov-desc').textContent='Introdu PIN-ul pentru a actualiza statusul';
+  document.getElementById('pov').classList.add('show');
+  document.getElementById('pi').value='';
+  document.getElementById('pe').style.display='none';
+  setTimeout(function(){document.getElementById('pi').focus();},100);
+}
+
+function buildAdminRows(){
+  var now=new Date();
+  document.getElementById('admin-date').textContent=now.toLocaleDateString('ro-RO')+' '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  var html='';
+  INSTALATII.forEach(function(inst){
+    var s=statusInst[inst.id]||'on';
+    html+='<div class="inst-admin-row">';
+    html+='<div class="inst-admin-name">'+inst.name+'</div>';
+    html+='<div class="inst-toggle">';
+    html+='<button class="itbtn'+(s==='on'?' sel-on':'')+'" onclick="setInstSt(\''+inst.id+'\',\'on\',this)">✅</button>';
+    html+='<button class="itbtn'+(s==='part'?' sel-part':'')+'" onclick="setInstSt(\''+inst.id+'\',\'part\',this)">⚠</button>';
+    html+='<button class="itbtn'+(s==='off'?' sel-off':'')+'" onclick="setInstSt(\''+inst.id+'\',\'off\',this)">❌</button>';
+    html+='</div></div>';
+  });
+  document.getElementById('admin-rows').innerHTML=html;
+  document.getElementById('inst-admin-panel').classList.add('show');
+}
+
+function setInstSt(id,val,btn){
+  statusInst[id]=val;
+  var row=btn.closest('.inst-admin-row');
+  row.querySelectorAll('.itbtn').forEach(function(b){b.className='itbtn';});
+  if(val==='on')btn.className='itbtn sel-on';
+  else if(val==='part')btn.className='itbtn sel-part';
+  else btn.className='itbtn sel-off';
+}
+
+function saveInstStatus(){
+  try{localStorage.setItem('sp_inst',JSON.stringify(statusInst));}catch(e){}
+  var now=new Date();
+  lastUpdInst=now.toLocaleDateString('ro-RO')+' '+now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  try{localStorage.setItem('sp_inst_date',lastUpdInst);}catch(e){}
+  document.getElementById('inst-admin-panel').classList.remove('show');
+  renderInstStatus();
+  showN('✅ Status actualizat și publicat!');
+}
+
+// PIN
+function doCabana(){
+  pinTarget='cabana';
+  document.getElementById('pov-title').textContent='🔑 Zona Privată';
+  document.getElementById('pov-desc').textContent='Introdu PIN-ul pentru acces';
+  document.getElementById('pov').classList.add('show');
+  document.getElementById('pi').value='';
+  document.getElementById('pe').style.display='none';
+  setTimeout(function(){document.getElementById('pi').focus();},100);
+}
+function closePov(){document.getElementById('pov').classList.remove('show');}
+function doPin(){
+  var v=document.getElementById('pi').value;
+  var ok=false;
+  if(pinTarget==='cabana'&&v===PIN){ok=true;closePov();buildFamilii();openPanel('cabana');}
+  else if(pinTarget==='inst'&&v===PIN_INST){ok=true;closePov();buildAdminRows();}
+  if(!ok){document.getElementById('pe').style.display='block';document.getElementById('pi').value='';}
+}
+document.getElementById('pi').addEventListener('keyup',function(e){if(e.key==='Enter')doPin();});
+
+function buildFamilii(){
+  var fl=document.getElementById('flist');fl.innerHTML='';
+  for(var i=0;i<9;i++){
+    var lbl=i===0?'PROPRIETAR':'FAMILIA '+i;
+    var col=i===0?'#c9a84c':'#a8d8f8';
+    var sv=numes[i]?true:false;
+    var d=document.createElement('div');d.style.marginBottom='7px';
+    d.innerHTML='<div style="font-size:9px;color:rgba(168,216,248,0.5);letter-spacing:1px;margin-bottom:3px">'+lbl+'</div>'+
+      '<div style="display:flex;gap:7px;align-items:center">'+
+      '<div style="width:8px;height:8px;background:'+col+';border-radius:50%;flex-shrink:0"></div>'+
+      '<input class="finp" id="fn'+i+'" type="text" placeholder="Introdu numele..." value="'+esc(numes[i]||'')+'"'+(sv?' readonly data-s="1"':'')+'>'+
+      '<button class="fsave" onclick="saveName('+i+')">Salvează</button></div>';
+    fl.appendChild(d);
+  }
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function saveName(i){
+  var inp=document.getElementById('fn'+i);
+  if(inp.getAttribute('data-s')==='1'){
+    var p=prompt('PIN pentru corectare:');
+    if(p===PIN2){inp.removeAttribute('readonly');inp.removeAttribute('data-s');inp.focus();showN('Poți corecta acum.');}
+    else if(p!==null)showN('PIN incorect!');
+    return;
+  }
+  var v=inp.value.trim();
+  if(!v){showN('Introdu un nume!');return;}
+  numes[i]=v;
+  try{localStorage.setItem('sp_n',JSON.stringify(numes));}catch(e){}
+  inp.setAttribute('readonly','');inp.setAttribute('data-s','1');
+  showN('Salvat: '+v);
+}
+function doSOS(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(
+      function(p){showN('🆘 SOS! GPS: '+p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4));},
+      function(){showN('🆘 Salvamont: 0725826668');}
+    );
+  }else{showN('🆘 Salvamont: 0725826668');}
+}
+function doUpload(inp){
+  var f=Array.from(inp.files);
+  document.getElementById('uf').innerHTML=f.map(function(x){return '<div style="padding:3px 0;border-bottom:1px solid rgba(168,216,248,0.1)">✓ '+x.name+'</div>';}).join('');
+  showN(f.length+' fișier(e) încărcate!');
+}
+function showN(msg){
+  var n=document.getElementById('nf');
+  n.textContent=msg;n.classList.add('show');
+  setTimeout(function(){n.classList.remove('show');},3200);
+}
+
+// METEO
+var WMO={0:'Cer senin',1:'Predominant senin',2:'Parțial noros',3:'Noros',45:'Ceață',48:'Ceață cu chiciură',51:'Burniță ușoară',53:'Burniță moderată',61:'Ploaie ușoară',63:'Ploaie moderată',65:'Ploaie puternică',71:'Ninsoare ușoară',73:'Ninsoare moderată',75:'Ninsoare abundentă',80:'Averse ușoare',81:'Averse moderate',82:'Averse puternice',95:'Furtună',96:'Furtună cu grindină'};
+var WICO={0:'☀',1:'🌤',2:'⛅',3:'☁',45:'🌫',48:'🌫',51:'🌦',53:'🌦',61:'🌧',63:'🌧',65:'🌧',71:'🌨',73:'🌨',75:'❄',80:'🌦',81:'🌧',82:'⛈',95:'⛈',96:'⛈'};
+function loadMeteo(){
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=45.34&longitude=23.55&current=temperature_2m,weathercode,windspeed_10m,precipitation&hourly=temperature_2m,weathercode,precipitation&forecast_days=2&timezone=Europe%2FBucharest')
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var c=d.current;
+      var temp=Math.round(c.temperature_2m);
+      var wc=c.weathercode;
+      var wind=Math.round(c.windspeed_10m);
+      var prec=c.precipitation;
+      document.getElementById('mico').textContent=WICO[wc]||'🌡';
+      document.getElementById('mtemp').textContent=temp+'°C';
+      document.getElementById('mdesc').textContent=WMO[wc]||'Date disponibile';
+      document.getElementById('mextra').textContent='💨 '+wind+' km/h  ·  🌧 '+prec+' mm';
+      var now=new Date();
+      document.getElementById('mupd').textContent=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+      var hrs=d.hourly;var grid='';var cnt=0;
+      for(var i=0;i<hrs.time.length&&cnt<24;i++){
+        var t=new Date(hrs.time[i]);
+        if(t>=now){
+          var h=t.getHours();
+          var tc=Math.round(hrs.temperature_2m[i]);
+          var wcc=hrs.weathercode[i];
+          var pr=hrs.precipitation[i];
+          var bg=pr>0?'rgba(50,100,180,0.4)':'rgba(255,255,255,0.05)';
+          grid+='<div class="mhc" style="background:'+bg+'"><div class="mhc-t">'+h+'h</div><div class="mhc-i">'+(WICO[wcc]||'🌡')+'</div><div class="mhc-v">'+tc+'°</div>'+(pr>0?'<div class="mhc-p">'+pr+'mm</div>':'')+'</div>';
+          cnt++;
+        }
+      }
+      document.getElementById('m24').innerHTML=grid;
+      var w=document.getElementById('mwarn');
+      if(wc>=95){w.style.display='block';w.textContent='⛈ FURTUNĂ ACTIVĂ — Nu plecați pe traseu acum!';}
+      else if(wc>=80){w.style.display='block';w.textContent='🌧 Precipitații active — Echipament de ploaie obligatoriu!';}
+      else if(wind>50){w.style.display='block';w.textContent='💨 Vânt puternic '+wind+' km/h — Atenție pe creastă!';}
+      else{w.style.display='none';}
+    })
+    .catch(function(){document.getElementById('mupd').textContent='Offline';document.getElementById('mdesc').textContent='Fără conexiune la internet';});
+}
+</script>
+</body>
+</html>
